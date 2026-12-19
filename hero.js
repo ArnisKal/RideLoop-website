@@ -1,10 +1,14 @@
+/* ==========================================================================
+   RideLoop — Scroll-Linked Hero Subtle Scale & Parallax
+   ========================================================================== */
+
 document.addEventListener('DOMContentLoaded', () => {
     const hero = document.getElementById('hero');
     if (!hero) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const update = () => {
-        // progress 0 → 1 over the first 400px of scrolling
-        const progress = Math.min(window.scrollY / 400, 1);
+        const progress = Math.min(Math.max(window.scrollY / 420, 0), 1);
         hero.style.setProperty('--shrink', progress.toFixed(3));
     };
 
@@ -12,7 +16,10 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('scroll', () => {
         if (ticking) return;
         ticking = true;
-        requestAnimationFrame(() => { update(); ticking = false; });
+        requestAnimationFrame(() => {
+            update();
+            ticking = false;
+        });
     }, { passive: true });
 
     update();
