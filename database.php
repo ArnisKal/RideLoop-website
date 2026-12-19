@@ -1,9 +1,12 @@
-<?php 
+<?php
 
-$host = 'localhost';
-$dbname = 'RideLoop';
-$dbuser = 'root';
-$password = '';
+$host = getenv('RIDELOOP_DB_HOST') ?: 'localhost';
+$dbname = getenv('RIDELOOP_DB_NAME') ?: 'RideLoop';
+$dbuser = getenv('RIDELOOP_DB_USER') ?: 'root';
+$password = getenv('RIDELOOP_DB_PASS') ?: '';
+
+$pdo = null;
+$dbError = null;
 
 try {
     $pdo = new PDO(
@@ -13,8 +16,9 @@ try {
         [
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+            PDO::ATTR_EMULATE_PREPARES => false,
         ]
     );
 } catch (PDOException $e) {
-    exit('Database connection failed.');
+    $dbError = 'Unable to connect to the database right now. Please try again later.';
 }
